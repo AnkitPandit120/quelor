@@ -75,7 +75,7 @@ For an optional step that searches issues or repositories, check the GitHub sear
 `quelor admit --resource github_search --need 5 --optional` and set `GITHUB_TOKEN` to the token the step will use.
 In the Action above, set `resource: github_search`, `need: '5'`, and `optional: 'true'`.
 With fewer than five requests remaining in the search bucket, the CLI returns exit 42 and the Action reports
-`verdict: defer`. GitHub code search uses its own bucket, available as `github_code_search`.
+`verdict: defer`.
 
 **Verdict names.** The engine's lease verdicts (`ADMIT`, `DEFER`, `SHED`, `DENY`; [docs/architecture.md](docs/architecture.md)) and the Action/CLI verdicts (`admit`, `defer`, `degraded`) are separate vocabularies, because the CLI does not run the engine. `admit` and `defer` mean what `ADMIT` and `DEFER` mean; `degraded` is a refusal of a required demand or an unknown reading and has no exact engine twin (closest: `DENY`). `SHED` (dropped by coalescing) exists only in the engine.
 
